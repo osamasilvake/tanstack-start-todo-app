@@ -1,0 +1,12 @@
+.DS_Store
+.tanstack
+.output
+
+*.local
+
+documentation.md
+
+node_modules
+coverage
+dist
+dist-ssr
