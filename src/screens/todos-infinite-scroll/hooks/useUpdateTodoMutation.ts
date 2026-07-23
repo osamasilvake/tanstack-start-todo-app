@@ -9,6 +9,7 @@ export const useUpdateTodoMutation = () => {
 
 	return useMutation({
 		mutationFn: ({ id, title }: { id: number; title: string }) => updateTodo({ data: { id, title } }),
+		// onMutate: run before server request
 		onMutate: async ({ id, title }) => {
 			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
 			const previousTodos = queryClient.getQueryData<IInfiniteTodosData>(todoKeys.infinite());

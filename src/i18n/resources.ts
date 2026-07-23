@@ -24,7 +24,8 @@ export const resources = {
 			loading: 'Loading...',
 			error_generic: 'Something went wrong',
 			error_not_found: 'Page not found',
-			error_retry: 'Try again'
+			error_retry: 'Try again',
+			completed_status: '{{completedCount}} of {{totalCount}} completed'
 		}
 	},
 	de: {
@@ -49,7 +50,8 @@ export const resources = {
 			loading: 'Laden...',
 			error_generic: 'Etwas ist schiefgelaufen',
 			error_not_found: 'Seite nicht gefunden',
-			error_retry: 'Erneut versuchen'
+			error_retry: 'Erneut versuchen',
+			completed_status: '{{completedCount}} von {{totalCount}} abgeschlossen'
 		}
 	}
 } as const;

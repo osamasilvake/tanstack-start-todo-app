@@ -40,9 +40,9 @@ const TodosInfiniteScrollIdEditIndexRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/todos-infinite-scroll': typeof TodosInfiniteScrollIndexRoute
-  '/todos-infinite-scroll/new': typeof TodosInfiniteScrollNewIndexRoute
-  '/todos-infinite-scroll/$id/edit': typeof TodosInfiniteScrollIdEditIndexRoute
+  '/todos-infinite-scroll/': typeof TodosInfiniteScrollIndexRoute
+  '/todos-infinite-scroll/new/': typeof TodosInfiniteScrollNewIndexRoute
+  '/todos-infinite-scroll/$id/edit/': typeof TodosInfiniteScrollIdEditIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,9 +61,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/todos-infinite-scroll'
-    | '/todos-infinite-scroll/new'
-    | '/todos-infinite-scroll/$id/edit'
+    | '/todos-infinite-scroll/'
+    | '/todos-infinite-scroll/new/'
+    | '/todos-infinite-scroll/$id/edit/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -97,21 +97,21 @@ declare module '@tanstack/react-router' {
     '/todos-infinite-scroll/': {
       id: '/todos-infinite-scroll/'
       path: '/todos-infinite-scroll'
-      fullPath: '/todos-infinite-scroll'
+      fullPath: '/todos-infinite-scroll/'
       preLoaderRoute: typeof TodosInfiniteScrollIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/todos-infinite-scroll/new/': {
       id: '/todos-infinite-scroll/new/'
       path: '/todos-infinite-scroll/new'
-      fullPath: '/todos-infinite-scroll/new'
+      fullPath: '/todos-infinite-scroll/new/'
       preLoaderRoute: typeof TodosInfiniteScrollNewIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/todos-infinite-scroll/$id/edit/': {
       id: '/todos-infinite-scroll/$id/edit/'
       path: '/todos-infinite-scroll/$id/edit'
-      fullPath: '/todos-infinite-scroll/$id/edit'
+      fullPath: '/todos-infinite-scroll/$id/edit/'
       preLoaderRoute: typeof TodosInfiniteScrollIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }

@@ -20,7 +20,10 @@ const TodosHeader = ({ todos, totalCount }: ITodosHeaderProps) => {
 				</Link>
 			</div>
 			<Badge variant="outline" className="text-md mb-4">
-				{completedCount} of {totalCount} completed
+				{t('completed_status', {
+					completedCount,
+					totalCount
+				})}
 			</Badge>
 		</div>
 	);

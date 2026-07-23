@@ -13,6 +13,6 @@ const HomeRoute = () => (
 	</div>
 );
 
-export const Route = createFileRoute(ROUTES.HOME)({
+export const Route = createFileRoute('/')({
 	component: HomeRoute
 });

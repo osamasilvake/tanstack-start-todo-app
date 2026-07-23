@@ -18,8 +18,11 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 		})
 	)
 	.handler(async ({ data }): Promise<IPaginatedTodosResponse> => {
+		await new Promise((resolve) => setTimeout(resolve, 2000));
 		try {
 			const { page, limit = PAGE_SIZE } = data;
+			console.log('Fetching page:', page);
+			console.log('Offset:', page * limit);
 			const offset = page * limit;
 
 			const [totalCount] = await db.select({ count: count() }).from(todos);
@@ -110,3 +113,14 @@ export const toggleTodo = createServerFn({ method: 'POST' })
 			throw new Error(TODO_ERROR_MESSAGES.TOGGLE_FAILED);
 		}
 	});
+
+export const seedTodos = createServerFn({ method: 'POST' }).handler(async () => {
+	await db.insert(todos).values(
+		Array.from({ length: 100 }, (_, i) => ({
+			title: `Todo ${i + 1}`,
+			isCompleted: false
+		}))
+	);
+
+	return { success: true };
+});
