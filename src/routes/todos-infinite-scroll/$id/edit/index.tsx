@@ -6,7 +6,6 @@ import { routeParamsSchema } from '@/config/validation';
 
 const EditTodoRoute = () => {
 	const todo = Route.useLoaderData();
-	console.log('todo edit', todo);
 
 	return <EditTodo todo={todo} />;
 };

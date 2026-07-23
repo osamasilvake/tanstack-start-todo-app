@@ -1,5 +1,5 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/neon-http';
+import { neon } from '@neondatabase/serverless';
 
 import * as schema from './schema';
 
@@ -9,5 +9,6 @@ if (!connectionString) {
 	throw new Error('DATABASE_URL environment variable is not set');
 }
 
-const pool = new Pool({ connectionString });
-export const db = drizzle(pool, { schema });
+const sql = neon(connectionString);
+
+export const db = drizzle(sql, { schema });
