@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev --port 3000",
-		"build": "vite build && cp instrument.server.mjs dist/server",
+		"build": "vite build && cpy instrument.server.mjs dist/server",
 		"serve": "vite preview",
 		"test": "vitest run",
 		"test:watch": "vitest",
@@ -69,6 +69,7 @@
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^5.1.2",
 		"@vitest/coverage-v8": "^4.0.15",
+		"cpy-cli": "^7.0.0",
 		"eslint": "^9.39.2",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-barrel-files": "^3.0.1",

@@ -8,7 +8,7 @@ import type { QueryClientConfig } from '@tanstack/react-query';
 import type { IRouterContext } from '@/types/index';
 import { I18nInitialize } from '@/i18n/init';
 import NotFound from '@/components/layout/NotFound';
-import { environmentClient } from '@/config/env.client';
+// import { environmentClient } from '@/config/env';
 
 const queryOptions: QueryClientConfig = {
 	defaultOptions: {
@@ -34,17 +34,17 @@ export const getRouter = () => {
 
 	setupRouterSsrQueryIntegration({ router, queryClient });
 
-	if (!router.isServer) {
-		Sentry.init({
-			dsn: environmentClient.VITE_PUBLIC_SENTRY_DSN,
+	// if (!router.isServer) {
+	// 	Sentry.init({
+	// 		dsn: environmentClient.VITE_PUBLIC_SENTRY_DSN,
 
-			// Adds request headers and IP for users, for more info visit:
-			// https://docs.sentry.io/platforms/javascript/guides/tanstackstart-react/configuration/options/#sendDefaultPii
-			sendDefaultPii: true,
+	// 		// Adds request headers and IP for users, for more info visit:
+	// 		// https://docs.sentry.io/platforms/javascript/guides/tanstackstart-react/configuration/options/#sendDefaultPii
+	// 		sendDefaultPii: true,
 
-			integrations: []
-		});
-	}
+	// 		integrations: []
+	// 	});
+	// }
 
 	return router;
 };
